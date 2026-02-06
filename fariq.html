@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fariq Reisal - Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    .wave-bg {
+      background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 50%, #0369a1 100%);
+    }
+    .sand-gradient {
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+    }
+    .ocean-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(224,242,254,0.95) 100%);
+      backdrop-filter: blur(10px);
+    }
+    .skill-bar {
+      background: linear-gradient(90deg, #0ea5e9 0%, #06b6d4 100%);
+    }
+    .floating {
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .wave-animation {
+      animation: wave 8s linear infinite;
+    }
+    @keyframes wave {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .fade-in {
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hover-lift {
+      transition: all 0.3s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(14, 165, 233, 0.2);
+    }
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #0ea5e9;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      animation: rise 4s infinite ease-in;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 0.5; }
+      100% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+    }
+    .photo-frame {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+      padding: 4px;
+      border-radius: 50%;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-auto bg-sky-50"><!-- Header -->
+  <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+   <nav class="max-w-6xl mx-auto px-4 py-4">
+    <div class="ocean-card rounded-full px-6 py-3 flex items-center justify-between shadow-lg"><a href="#home" class="flex items-center gap-2">
+      <div class="w-10 h-10 rounded-full bg-gradient-to-br from-sky-400 to-cyan-500 flex items-center justify-center text-white font-bold text-lg">
+       FR
+      </div><span id="site-name" class="font-semibold text-sky-800 hidden sm:block">Fariq Reisal</span> </a> <!-- Desktop Menu -->
+     <div class="hidden md:flex items-center gap-6"><a href="#home" class="nav-link text-sky-700 hover:text-sky-500 font-medium">Home</a> <a href="#about" class="nav-link text-sky-700 hover:text-sky-500 font-medium">About</a> <a href="#skills" class="nav-link text-sky-700 hover:text-sky-500 font-medium">Skills</a> <a href="#portfolio" class="nav-link text-sky-700 hover:text-sky-500 font-medium">Portfolio</a> <a href="#experience" class="nav-link text-sky-700 hover:text-sky-500 font-medium">Experience</a> <a href="#contact" class="nav-link text-sky-700 hover:text-sky-500 font-medium">Contact</a>
+     </div><!-- Mobile Menu Button --> <button id="menu-btn" class="md:hidden p-2 text-sky-700" onclick="toggleMenu()">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg></button>
+    </div><!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden hidden mt-2 ocean-card rounded-2xl shadow-lg overflow-hidden">
+     <div class="p-4 flex flex-col gap-3"><a href="#home" onclick="toggleMenu()" class="text-sky-700 hover:text-sky-500 font-medium py-2 px-4 rounded-lg hover:bg-sky-50 transition">Home</a> <a href="#about" onclick="toggleMenu()" class="text-sky-700 hover:text-sky-500 font-medium py-2 px-4 rounded-lg hover:bg-sky-50 transition">About</a> <a href="#skills" onclick="toggleMenu()" class="text-sky-700 hover:text-sky-500 font-medium py-2 px-4 rounded-lg hover:bg-sky-50 transition">Skills</a> <a href="#portfolio" onclick="toggleMenu()" class="text-sky-700 hover:text-sky-500 font-medium py-2 px-4 rounded-lg hover:bg-sky-50 transition">Portfolio</a> <a href="#experience" onclick="toggleMenu()" class="text-sky-700 hover:text-sky-500 font-medium py-2 px-4 rounded-lg hover:bg-sky-50 transition">Experience</a> <a href="#contact" onclick="toggleMenu()" class="text-sky-700 hover:text-sky-500 font-medium py-2 px-4 rounded-lg hover:bg-sky-50 transition">Contact</a>
+     </div>
+    </div>
+   </nav>
+  </header><!-- Hero Section -->
+  <section id="home" class="min-h-screen relative overflow-hidden wave-bg"><!-- Decorative Elements -->
+   <div class="absolute inset-0 overflow-hidden"><!-- Bubbles -->
+    <div class="bubble w-4 h-4" style="left: 10%; bottom: 20%; animation-delay: 0s;"></div>
+    <div class="bubble w-6 h-6" style="left: 30%; bottom: 10%; animation-delay: 1s;"></div>
+    <div class="bubble w-3 h-3" style="left: 70%; bottom: 30%; animation-delay: 2s;"></div>
+    <div class="bubble w-5 h-5" style="left: 85%; bottom: 15%; animation-delay: 0.5s;"></div><!-- Wave SVG at bottom -->
+    <div class="absolute bottom-0 left-0 right-0">
+     <svg class="w-full" viewbox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="none"><path d="M0,60 C240,120 480,0 720,60 C960,120 1200,0 1440,60 L1440,120 L0,120 Z" fill="#fef3c7" />
+     </svg>
+    </div><!-- Sun -->
+    <div class="absolute top-24 right-8 md:right-16 w-20 h-20 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-yellow-300 to-orange-400 shadow-lg floating" style="box-shadow: 0 0 60px rgba(251, 191, 36, 0.5);"></div><!-- Clouds -->
+    <div class="absolute top-32 left-10 floating" style="animation-delay: 0.5s;">
+     <svg class="w-24 h-12 text-white opacity-80" viewbox="0 0 100 50" fill="currentColor"><ellipse cx="30" cy="35" rx="25" ry="15" /> <ellipse cx="55" cy="30" rx="30" ry="20" /> <ellipse cx="75" cy="35" rx="20" ry="12" />
+     </svg>
+    </div>
+   </div>
+   <div class="relative z-10 max-w-6xl mx-auto px-4 pt-32 pb-40 md:pt-40 md:pb-48">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12"><!-- Text Content -->
+     <div class="text-center md:text-left md:flex-1 fade-in">
+      <p id="tagline" class="text-cyan-200 text-lg mb-2">Dedicated &amp; Detail-Oriented</p>
+      <h1 id="hero-title" class="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">Halo, Saya<br><span class="text-yellow-300">Fariq Reisal Abdillah</span></h1>
+      <div class="flex flex-wrap justify-center md:justify-start gap-3 mb-8"><span class="px-4 py-2 bg-white/20 backdrop-blur rounded-full text-white text-sm font-medium">📊 Microsoft Excel</span> <span class="px-4 py-2 bg-white/20 backdrop-blur rounded-full text-white text-sm font-medium">📝 Microsoft Word</span>
+      </div>
+      <p class="text-cyan-100 text-base md:text-lg max-w-xl mx-auto md:mx-0 mb-8 leading-relaxed">Saya adalah individu yang berdedikasi, teliti, dan memiliki semangat tinggi dalam mengembangkan kemampuan di bidang yang saya tekuni.</p>
+      <div class="flex flex-wrap justify-center md:justify-start gap-4"><a href="#portfolio" id="cta-portfolio-btn" class="px-8 py-3 bg-yellow-400 hover:bg-yellow-300 text-sky-900 font-semibold rounded-full transition-all transform hover:scale-105 shadow-lg"> Lihat Portofolio </a> <a href="#contact" id="cta-contact-btn" class="px-8 py-3 bg-white/20 hover:bg-white/30 backdrop-blur text-white font-semibold rounded-full transition-all border-2 border-white/30"> Hubungi Saya </a>
+      </div>
+     </div><!-- Photo -->
+     <div class="md:flex-1 flex justify-center fade-in" style="animation-delay: 0.3s;">
+      <div class="photo-frame floating"><img src="https://raw.githubusercontent.com/NiaCasmita599/portofolio/refs/heads/main/IMG-20250306-WA0057.jpg" alt="Fariq Reisal Abdillah" loading="lazy" class="w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full object-cover" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #0ea5e9, #06b6d4)'; this.alt='Foto Profil';">
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- About Section -->
+  <section id="about" class="sand-gradient py-20 relative"><!-- Beach decorations -->
+   <div class="absolute top-0 left-0 right-0 h-4 bg-gradient-to-b from-amber-200/50 to-transparent"></div>
+   <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-12"><span class="text-sky-600 font-medium">Kenali Saya</span>
+     <h2 class="text-3xl md:text-4xl font-bold text-sky-900 mt-2">Tentang Saya</h2>
+     <div class="w-20 h-1 bg-gradient-to-r from-sky-400 to-cyan-400 mx-auto mt-4 rounded-full"></div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8"><!-- Left Column -->
+     <div class="space-y-6">
+      <div class="ocean-card p-6 rounded-2xl hover-lift">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-400 to-cyan-500 flex items-center justify-center text-white text-xl flex-shrink-0">
+         🎯
+        </div>
+        <div>
+         <h3 class="font-semibold text-sky-800 text-lg mb-2">Latar Belakang</h3>
+         <p class="text-sky-700 text-sm leading-relaxed">Latar belakang saya terbentuk dari berbagai pengalaman belajar dan keterlibatan dalam kegiatan yang membantu mengembangkan keterampilan, kedisiplinan, serta tanggung jawab dalam bekerja.</p>
+        </div>
+       </div>
+      </div>
+      <div class="ocean-card p-6 rounded-2xl hover-lift">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 to-teal-500 flex items-center justify-center text-white text-xl flex-shrink-0">
+         💡
+        </div>
+        <div>
+         <h3 class="font-semibold text-sky-800 text-lg mb-2">Minat</h3>
+         <p class="text-sky-700 text-sm leading-relaxed">Saya memiliki minat yang besar dalam mengembangkan kemampuan, mempelajari hal-hal baru, serta terlibat dalam pekerjaan yang menuntut kreativitas, ketelitian, dan tanggung jawab.</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Right Column -->
+     <div class="space-y-6">
+      <div class="ocean-card p-6 rounded-2xl hover-lift">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-400 to-emerald-500 flex items-center justify-center text-white text-xl flex-shrink-0">
+         📚
+        </div>
+        <div>
+         <h3 class="font-semibold text-sky-800 text-lg mb-2">Pengalaman</h3>
+         <p class="text-sky-700 text-sm leading-relaxed">Saya telah memiliki pengalaman dalam berbagai kegiatan yang membantu saya mengembangkan keterampilan, kedisiplinan, serta kemampuan bekerja sama dalam tim.</p>
+        </div>
+       </div>
+      </div>
+      <div class="ocean-card p-6 rounded-2xl hover-lift">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white text-xl flex-shrink-0">
+         ⭐
+        </div>
+        <div>
+         <h3 class="font-semibold text-sky-800 text-lg mb-2">Keunggulan</h3>
+         <p class="text-sky-700 text-sm leading-relaxed">Mampu berkomunikasi dengan cepat, beradaptasi dengan lingkungan baru, serta memiliki komitmen untuk memberikan hasil terbaik dalam setiap pekerjaan.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Skills Section -->
+  <section id="skills" class="py-20 bg-gradient-to-b from-sky-100 to-sky-50">
+   <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-12"><span class="text-sky-600 font-medium">Kemampuan</span>
+     <h2 class="text-3xl md:text-4xl font-bold text-sky-900 mt-2">Keahlian Saya</h2>
+     <div class="w-20 h-1 bg-gradient-to-r from-sky-400 to-cyan-400 mx-auto mt-4 rounded-full"></div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8"><!-- Hard Skills -->
+     <div class="ocean-card p-8 rounded-2xl hover-lift">
+      <h3 class="text-xl font-bold text-sky-800 mb-6 flex items-center gap-3"><span class="w-10 h-10 rounded-lg bg-sky-500 flex items-center justify-center text-white">💻</span> Hard Skills</h3>
+      <div class="space-y-5">
+       <div>
+        <div class="flex justify-between mb-2"><span class="text-sky-700 font-medium">Microsoft Word</span> <span class="text-sky-500 font-semibold">90%</span>
+        </div>
+        <div class="h-3 bg-sky-100 rounded-full overflow-hidden">
+         <div class="skill-bar h-full rounded-full" style="width: 90%;"></div>
+        </div>
+       </div>
+       <div>
+        <div class="flex justify-between mb-2"><span class="text-sky-700 font-medium">Microsoft Excel</span> <span class="text-sky-500 font-semibold">85%</span>
+        </div>
+        <div class="h-3 bg-sky-100 rounded-full overflow-hidden">
+         <div class="skill-bar h-full rounded-full" style="width: 85%;"></div>
+        </div>
+       </div>
+       <div>
+        <div class="flex justify-between mb-2"><span class="text-sky-700 font-medium">HTML &amp; CSS</span> <span class="text-sky-500 font-semibold">75%</span>
+        </div>
+        <div class="h-3 bg-sky-100 rounded-full overflow-hidden">
+         <div class="skill-bar h-full rounded-full" style="width: 75%;"></div>
+        </div>
+       </div>
+       <div>
+        <div class="flex justify-between mb-2"><span class="text-sky-700 font-medium">Desain Grafis</span> <span class="text-sky-500 font-semibold">70%</span>
+        </div>
+        <div class="h-3 bg-sky-100 rounded-full overflow-hidden">
+         <div class="skill-bar h-full rounded-full" style="width: 70%;"></div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Soft Skills -->
+     <div class="ocean-card p-8 rounded-2xl hover-lift">
+      <h3 class="text-xl font-bold text-sky-800 mb-6 flex items-center gap-3"><span class="w-10 h-10 rounded-lg bg-cyan-500 flex items-center justify-center text-white">🧠</span> Soft Skills</h3>
+      <div class="grid grid-cols-2 gap-4">
+       <div class="bg-gradient-to-br from-sky-50 to-cyan-50 p-4 rounded-xl text-center hover:shadow-md transition">
+        <div class="text-3xl mb-2">
+         💬
+        </div><span class="text-sky-700 font-medium text-sm">Komunikasi</span>
+       </div>
+       <div class="bg-gradient-to-br from-sky-50 to-cyan-50 p-4 rounded-xl text-center hover:shadow-md transition">
+        <div class="text-3xl mb-2">
+         🤝
+        </div><span class="text-sky-700 font-medium text-sm">Kerja Tim</span>
+       </div>
+       <div class="bg-gradient-to-br from-sky-50 to-cyan-50 p-4 rounded-xl text-center hover:shadow-md transition">
+        <div class="text-3xl mb-2">
+         🎨
+        </div><span class="text-sky-700 font-medium text-sm">Kreativitas</span>
+       </div>
+       <div class="bg-gradient-to-br from-sky-50 to-cyan-50 p-4 rounded-xl text-center hover:shadow-md transition">
+        <div class="text-3xl mb-2">
+         ⏰
+        </div><span class="text-sky-700 font-medium text-sm">Manajemen Waktu</span>
+       </div>
+       <div class="bg-gradient-to-br from-sky-50 to-cyan-50 p-4 rounded-xl text-center hover:shadow-md transition">
+        <div class="text-3xl mb-2">
+         🔄
+        </div><span class="text-sky-700 font-medium text-sm">Adaptasi</span>
+       </div>
+       <div class="bg-gradient-to-br from-sky-50 to-cyan-50 p-4 rounded-xl text-center hover:shadow-md transition">
+        <div class="text-3xl mb-2">
+         🎯
+        </div><span class="text-sky-700 font-medium text-sm">Problem Solving</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Portfolio Section -->
+  <section id="portfolio" class="py-20 wave-bg relative overflow-hidden"><!-- Decorative waves -->
+   <div class="absolute top-0 left-0 right-0">
+    <svg class="w-full" viewbox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" preserveaspectratio="none"><path d="M0,30 C360,60 720,0 1080,30 C1260,45 1350,15 1440,30 L1440,0 L0,0 Z" fill="#f0f9ff" />
+    </svg>
+   </div>
+   <div class="max-w-6xl mx-auto px-4 relative z-10">
+    <div class="text-center mb-12"><span class="text-cyan-200 font-medium">Karya Saya</span>
+     <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">Portofolio</h2>
+     <div class="w-20 h-1 bg-yellow-400 mx-auto mt-4 rounded-full"></div>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Project 1 -->
+     <div class="ocean-card rounded-2xl overflow-hidden hover-lift group">
+      <div class="h-48 bg-gradient-to-br from-sky-400 to-cyan-500 flex items-center justify-center relative overflow-hidden">
+       <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center"><span class="text-white font-medium">📄 Dokumen Profesional</span>
+       </div>
+       <svg class="w-20 h-20 text-white/80" viewbox="0 0 24 24" fill="currentColor"><path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M9,13V19H7V13H9M15,15V19H17V15H15M11,11V19H13V11H11Z" />
+       </svg>
+      </div>
+      <div class="p-5">
+       <h3 class="font-bold text-sky-800 text-lg mb-2">Laporan &amp; Dokumen</h3>
+       <p class="text-sky-600 text-sm mb-3">Pembuatan laporan profesional, surat resmi, dan dokumen administratif menggunakan Microsoft Word.</p>
+       <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-sky-100 text-sky-600 text-xs rounded-full">MS Word</span> <span class="px-3 py-1 bg-sky-100 text-sky-600 text-xs rounded-full">Formatting</span>
+       </div>
+      </div>
+     </div><!-- Project 2 -->
+     <div class="ocean-card rounded-2xl overflow-hidden hover-lift group">
+      <div class="h-48 bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center relative overflow-hidden">
+       <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center"><span class="text-white font-medium">📊 Analisis Data</span>
+       </div>
+       <svg class="w-20 h-20 text-white/80" viewbox="0 0 24 24" fill="currentColor"><path d="M17,11H15V17H17V11M13,7H11V17H13V7M9,13H7V17H9V13M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3Z" />
+       </svg>
+      </div>
+      <div class="p-5">
+       <h3 class="font-bold text-sky-800 text-lg mb-2">Data &amp; Spreadsheet</h3>
+       <p class="text-sky-600 text-sm mb-3">Pengolahan data, pembuatan tabel, grafik, dan analisis menggunakan Microsoft Excel.</p>
+       <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-emerald-100 text-emerald-600 text-xs rounded-full">MS Excel</span> <span class="px-3 py-1 bg-emerald-100 text-emerald-600 text-xs rounded-full">Data Analysis</span>
+       </div>
+      </div>
+     </div><!-- Project 3 -->
+     <div class="ocean-card rounded-2xl overflow-hidden hover-lift group">
+      <div class="h-48 bg-gradient-to-br f
